@@ -67,7 +67,7 @@ You need a Catalyst project, the Catalyst CLI (`npm install -g zcatalyst-cli`, t
 
    Set `NOTES_API_KEY` in `app-config.json` to that value. Git ignores the file. The app does not accept keys shorter than 24 characters.
 
-4. Link the folder to your project. Keep the existing `catalyst.json` if it asks.
+4. Link the folder to your project. Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```sh
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
@@ -143,7 +143,7 @@ pip install --platform manylinux2014_x86_64 --implementation cp --python-version
 
 ## Move your own Flask app
 
-- [ ] **Port.** Listen on `0.0.0.0` and on the port in `X_ZOHO_CATALYST_LISTEN_PORT`. AppSail stops an instance that [does not listen within 10 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/), so load large files later, not on import.
+- [ ] **Port.** Listen on `0.0.0.0` and on the port in `X_ZOHO_CATALYST_LISTEN_PORT`. AppSail stops an instance that [does not listen within 10 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/) by default, so load large files later, not on import.
 - [ ] **Server.** Replace `app.run()` with a WSGI server, as in `main.py`. With another server that takes the port on the command line, wrap `command` in a shell. AppSail [does not start one by itself](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-configurations/): `sh -c 'python3 -m gunicorn -b 0.0.0.0:${X_ZOHO_CATALYST_LISTEN_PORT} app:app'`.
 - [ ] **Your files.** Add your modules, `templates` and `static` to `SOURCES` in `build.py`. This starter has static files switched off: remove `static_folder=None` in `app.py` if you need them.
 - [ ] **Bodies without `Content-Length`.** AppSail forwarded request bodies in chunks, without that header, on 25 December 2026. Do not require it. Limit the size while reading: `max_request_body_size` in Waitress and `MAX_CONTENT_LENGTH` in Flask do that. Give Waitress the higher limit, so that Flask can answer in JSON.

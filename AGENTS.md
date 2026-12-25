@@ -10,6 +10,8 @@ Flask starter for Catalyst by Zoho AppSail (managed Python 3.13), with Data Stor
 - `flask_app/build.py`: makes `build/`, the folder that is uploaded. Runs before each deploy.
 - `test/fake_catalyst.py`: local copy of the Data Store endpoints. It knows only the queries in `store.py`.
 
+To change the table or its columns, change `store.py` and the matching queries in `test/fake_catalyst.py` together. The fake rejects queries it does not know, so the tests fail until both match.
+
 ## Commands
 
 - Setup: `pip install -r requirements-dev.txt` (Python 3.13, in a virtual environment)
