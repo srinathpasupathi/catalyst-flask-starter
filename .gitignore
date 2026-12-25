@@ -1,0 +1,12 @@
+.catalystrc
+.build/
+flask_app/build/
+node_modules/
+*.log
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# Has your API key in it
+flask_app/app-config.json
+REPO.json

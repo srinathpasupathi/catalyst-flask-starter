@@ -1,0 +1,8 @@
+{
+  "appsail": [
+    {
+      "name": "flask-starter",
+      "source": "flask_app"
+    }
+  ]
+}
