@@ -171,6 +171,15 @@ pip install --platform manylinux2014_x86_64 --implementation cp --python-version
 - Your app depends on PostgreSQL or MySQL features. Data Store has its own query language, ZCQL.
 - You only need one or two small endpoints. A Catalyst function is less to look after.
 
+## Related examples
+
+- [catalyst-django-starter](https://github.com/srinathpasupathi/catalyst-django-starter): deploy a Django app, or move your own
+- [catalyst-express-starter](https://github.com/srinathpasupathi/catalyst-express-starter): deploy an Express app, or move your own
+- [catalyst-spring-boot-starter](https://github.com/srinathpasupathi/catalyst-spring-boot-starter): deploy a Spring Boot app, or move your own
+- [catalyst-crud-quickstart](https://github.com/srinathpasupathi/catalyst-crud-quickstart): start here: the smallest REST API with a database
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 MIT
