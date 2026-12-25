@@ -149,7 +149,7 @@ pip install --platform manylinux2014_x86_64 --implementation cp --python-version
 - [ ] **Bodies without `Content-Length`.** AppSail forwarded request bodies in chunks, without that header, on 25 December 2026. Do not require it. Limit the size while reading: `max_request_body_size` in Waitress and `MAX_CONTENT_LENGTH` in Flask do that. Give Waitress the higher limit, so that Flask can answer in JSON.
 - [ ] **No lasting local disk.** Instances come and go, and there can be several at once. SQLite files, uploads and sessions on disk get lost. Use Data Store for rows and Stratus for files. The same goes for values kept in memory.
 - [ ] **Configuration.** Put settings in `env_variables` in `app-config.json` and read them with `os.getenv`. Do not commit that file. Keep all variables in it, because a deploy can replace the ones that you added in the console. Set your Flask `SECRET_KEY` this way too, or each instance makes its own sessions.
-- [ ] **Long requests.** AppSail stops a request [after 30 seconds](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-resource-limits/). Move longer work to a job function.
+- [ ] **Long requests.** AppSail stops a request [after 30 seconds](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-resource-limits/) by default. Move longer work to a job function.
 - [ ] **Health check.** Keep one open route that does not call a database, like `/health`. Use it after a deploy and for your uptime monitor.
 - [ ] **Logs.** Log to standard output or standard error, not to a file, and keep `-u` in the command. In the console, open DevOps, then Logs, set Log Type to Application and [select the service](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-execution-failed/). Lines from `logging` and `print` both showed up there in the test.
 - [ ] **Catalyst SDK.** Call `zcatalyst_sdk.initialize(req=request, scope=...)` inside each request, and always pass the request.
@@ -160,16 +160,20 @@ pip install --platform manylinux2014_x86_64 --implementation cp --python-version
 - The first argument of `initialize()` is an app name, so `initialize(request)` is wrong. Write `req=request`.
 - ZCQL `=` ignores upper and lower case, but a unique column does not (measured on 25 December 2026 in the Development environment). The app stores every slug in lower case. Do the same with any key that people type.
 - Two requests can ask for the same slug at the same time. The insert into the unique column decides, not a check beforehand. Without **Is Unique** on `slug`, both would be saved.
-- In ZCQL, `LIMIT 1, 20` starts at the first row. One SELECT returns at most 300 rows.
+- In ZCQL, `LIMIT 1, 20` starts at the first row. One SELECT returns at most 300 rows by default.
 - Notes that are added while you page move the others down, so a note can show up twice.
 - Anyone with the API key can read and add everything. There are no users or roles.
 - `python build.py` needs the virtual environment. On a Mac without one, there may be no command named `python`.
 
 ## When not to use this
 
-- Your app needs connections that stay open, such as WebSockets. A request has to finish within 30 seconds.
+- Your app needs connections that stay open, such as WebSockets. A request has to finish within 30 seconds by default.
 - Your app depends on PostgreSQL or MySQL features. Data Store has its own query language, ZCQL.
 - You only need one or two small endpoints. A Catalyst function is less to look after.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

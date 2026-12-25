@@ -24,7 +24,7 @@ Flask starter for Catalyst by Zoho AppSail (managed Python 3.13), with Data Stor
 - `zcatalyst_sdk.initialize(req=request, scope="admin")`: `req` must be a keyword. Call it in each request and always pass the request, so calls run with the credentials of this request.
 - `execute_query` returns rows as `{"TableName": {...}}`. Numbers come back as strings.
 - ZCQL `=` ignores case, unique columns do not. Slugs are stored and looked up in lower case.
-- `LIMIT start, count` starts at 1. A SELECT returns at most 300 rows.
+- `LIMIT start, count` starts at 1. A SELECT returns at most 300 rows by default.
 - A duplicate in a unique column gives `CatalystAPIError` with code `DUPLICATE_VALUE` and status 409. The code reads the row back after any failed insert, because an answer can also get lost. `owner_token` tells whether the saved row is ours.
 - AppSail refuses an environment variable named `API_KEY` as a reserved keyword. Keep `NOTES_API_KEY`.
 - AppSail can forward a body in chunks, without `Content-Length`.
@@ -37,3 +37,7 @@ Flask starter for Catalyst by Zoho AppSail (managed Python 3.13), with Data Stor
 - Do not return `owner_token` to callers.
 - Do not commit `flask_app/app-config.json`. It holds the API key.
 - Keep every package in `requirements.txt`, including indirect ones. Add new source files to `SOURCES` in `build.py`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
